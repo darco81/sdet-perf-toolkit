@@ -1,0 +1,28 @@
+# --- Local-only working docs (internal, NEVER pushed) ---
+# Build prompts, decision drafts, our shared working context.
+docs/_working/
+# SPEC has the Public/Pro commercial-gate split (§9) + distilled client
+# method refs -> keep local. Public-facing architecture lives in docs/ARCHITECTURE.md.
+SPEC.md
+
+# --- Node / pnpm monorepo ---
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+coverage/
+.turbo/
+.cache/
+
+# --- Tooling output ---
+playwright-report/
+test-results/
+.lighthouseci/
+lighthouse-*.report.*
+*.log
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+*.local

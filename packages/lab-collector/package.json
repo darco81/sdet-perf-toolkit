@@ -1,0 +1,38 @@
+{
+  "name": "@sdet-perf-toolkit/lab-collector",
+  "version": "0.1.0",
+  "description": "Programmatic Lighthouse (median of N) + synthetic web-vitals via Playwright → LabMetrics / FieldVitals",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "perf-toolkit": "./dist/bin/perf-toolkit.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "lint": "echo \"(no lint yet)\""
+  },
+  "dependencies": {
+    "@sdet-perf-toolkit/core": "workspace:*",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.1",
+    "playwright": "^1.48.0",
+    "web-vitals": "^4.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "vitest": "^2.1.4"
+  }
+}

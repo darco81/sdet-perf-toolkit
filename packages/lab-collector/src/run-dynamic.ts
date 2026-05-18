@@ -50,6 +50,6 @@ export async function runDynamic(
     );
   }
 
-  const score = gradeDynamic(lab, vitals);
+  const score = gradeDynamic(lab); // lab-anchored; field vitals are supporting only
   return { url, lab, score, warnings, ...(vitals ? { vitals } : {}) };
 }

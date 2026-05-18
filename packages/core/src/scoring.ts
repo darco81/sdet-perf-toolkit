@@ -46,12 +46,17 @@ export function gradeFromScore(score: number): PerfGrade {
 // ---------------------------------------------------------------------------
 
 /**
- * TBD-CALIBRATE. Per-rating penalty applied to the Lighthouse base score for
- * each measured CWV. Placeholder values — calibrated in P1 against the dogfood
- * numbers so the composed grade tracks lived experience, not a guess.
+ * Per-rating penalty applied to the Lighthouse base score for each measured
+ * CWV. Finalised in P1 (lab-anchored, see {@link SCORE_CALIBRATION}):
  *
  * The composition is: `score = lighthouseScore − Σ penalty(rating(metric))`,
  * clamped to [0, 100]. `good` costs nothing; NI and poor apply capped penalties.
+ *
+ * Validated against the all-CWV-good dogfood point (portfolio.sdet.it: LH 73,
+ * LCP/CLS/TTFB all good → C, which matches the "good vitals, mediocre lab
+ * score" intuition). The NI/poor magnitudes (5/12) are re-exercised against
+ * the deliberately-slow `slow-demo` fixture in P5 — keep them under review
+ * until that poor-CWV point lands.
  */
 export const CWV_PENALTY: Readonly<Record<CwvRating, number>> = {
   good: 0,
@@ -59,8 +64,13 @@ export const CWV_PENALTY: Readonly<Record<CwvRating, number>> = {
   poor: 12,
 };
 
-/** Marker so downstream code/tests can assert the weighting is uncalibrated. */
-export const SCORE_CALIBRATION = 'TBD-calibrate' as const;
+/**
+ * Calibration marker carried on every measured breakdown. `v0.1-lab-anchored`:
+ * the grade is anchored on Lighthouse (lab, throttled) + lab-measured CWV.
+ * Synthetic-field web-vitals are supporting context only and do NOT move the
+ * headline grade (Decision A; real-field RUM is roadmap per D3).
+ */
+export const SCORE_CALIBRATION = 'v0.1-lab-anchored' as const;
 
 /** Measured vitals to grade against. Any subset of the four CWV may be present. */
 export interface MeasuredScoreInput {

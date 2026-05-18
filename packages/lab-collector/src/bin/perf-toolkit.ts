@@ -52,20 +52,23 @@ async function main(): Promise<void> {
   }
 
   const { lab, vitals, score } = result;
-  const lcp = vitals?.lcpMs ?? lab.lcpMs;
-  const cls = vitals?.cls ?? lab.cls;
-  const ttfb = vitals?.ttfbMs ?? lab.ttfbMs;
 
   console.log(`\nperf-toolkit — measured dynamic audit`);
   console.log(`URL: ${result.url}`);
   console.log(`Lighthouse runs: ${lab.runs} (median)\n`);
-  console.log(`Measured Core Web Vitals (${vitals ? 'synthetic-field + lab' : 'lab only'}):`);
-  console.log(`  LCP  ${fmtMs(lcp)}`);
-  console.log(
-    `  INP  ${vitals?.inpMs !== undefined ? fmtMs(vitals.inpMs) : 'n/a (no interaction captured)'}`,
-  );
-  console.log(`  CLS  ${cls.toFixed(3)}`);
-  console.log(`  TTFB ${fmtMs(ttfb)}\n`);
+  console.log(`Core Web Vitals (lab-throttled — grade anchor):`);
+  console.log(`  LCP  ${fmtMs(lab.lcpMs)}`);
+  console.log(`  CLS  ${lab.cls.toFixed(3)}`);
+  console.log(`  TTFB ${fmtMs(lab.ttfbMs)}\n`);
+  if (vitals) {
+    console.log(`Synthetic-field (unthrottled — supporting only, not in grade):`);
+    console.log(`  LCP  ${fmtMs(vitals.lcpMs)}`);
+    console.log(
+      `  INP  ${vitals.inpMs !== undefined ? fmtMs(vitals.inpMs) : 'n/a (no interaction captured)'}`,
+    );
+    console.log(`  CLS  ${vitals.cls.toFixed(3)}`);
+    console.log(`  TTFB ${fmtMs(vitals.ttfbMs)}\n`);
+  }
   console.log(`Lighthouse performance score: ${lab.performanceScore}/100`);
   console.log(
     `Grade: ${score.grade}  (score ${score.score}/100, calibration: ${score.calibration})`,

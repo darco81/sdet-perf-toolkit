@@ -84,10 +84,10 @@ describe('composeMeasuredScore', () => {
     expect(r.score).toBe(75);
   });
 
-  it('carries the TBD-calibrate marker so callers know it is uncalibrated', () => {
+  it('carries the lab-anchored calibration marker', () => {
     const r = composeMeasuredScore({ lighthouseScore: 100, vitals: {} });
     expect(r.calibration).toBe(SCORE_CALIBRATION);
-    expect(SCORE_CALIBRATION).toBe('TBD-calibrate');
+    expect(SCORE_CALIBRATION).toBe('v0.1-lab-anchored');
   });
 });
 

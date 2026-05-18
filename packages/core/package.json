@@ -18,8 +18,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "test:watch": "vitest",
-    "lint": "echo \"(no lint yet)\""
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.4",

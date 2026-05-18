@@ -21,8 +21,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "test:watch": "vitest",
-    "lint": "echo \"(no lint yet)\""
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@sdet-perf-toolkit/core": "workspace:*",

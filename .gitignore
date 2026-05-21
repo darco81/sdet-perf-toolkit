@@ -21,6 +21,9 @@ test-results/
 lighthouse-*.report.*
 *.log
 
+# --- Local tooling state (never pushed) ---
+.remember/
+
 # --- OS / editor ---
 .DS_Store
 .idea/

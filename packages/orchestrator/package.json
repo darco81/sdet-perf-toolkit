@@ -1,0 +1,32 @@
+{
+  "name": "@sdet-perf-toolkit/orchestrator",
+  "version": "0.1.0",
+  "description": "Lead orchestrator — runs the floor input, dispatches 5 perf specialists in parallel, dedupes, scores, prioritises",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@sdet-perf-toolkit/core": "workspace:*",
+    "@sdet-perf-toolkit/runtime-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@vitest/coverage-v8": "^2.1.4",
+    "vitest": "^2.1.4"
+  }
+}

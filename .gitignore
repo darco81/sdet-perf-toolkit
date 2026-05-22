@@ -21,6 +21,12 @@ test-results/
 lighthouse-*.report.*
 *.log
 
+# --- Shipped product: override the global ignore of .claude/ ---
+# This repo SHIPS .claude/ (agents/skills/commands provisioned into target
+# projects via /perf:init). The user's global gitignore excludes .claude/;
+# re-include it here.
+!.claude/
+
 # --- Local tooling state (never pushed) ---
 .remember/
 

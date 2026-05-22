@@ -16,7 +16,7 @@
  */
 
 import { rateCwv } from './cwv-catalog.js';
-import type { CoreWebVital, CwvRating, PerfFinding, PerfSeverity } from './types.js';
+import type { CoreWebVital, CwvRating, PerfArea, PerfFinding, PerfSeverity } from './types.js';
 
 /** Overall audit grade. `A` is clean; `F` is a crisis. */
 export type PerfGrade = 'A' | 'B' | 'C' | 'D' | 'F';
@@ -170,4 +170,51 @@ export function provisionalScore(findings: readonly PerfFinding[]): ProvisionalS
 
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
+}
+
+// ---------------------------------------------------------------------------
+// Per-area grade (Decision C) — the A–F code repurposed where a single axis
+// actually applies: one grade per specialist area, shown below the split
+// headline.
+// ---------------------------------------------------------------------------
+
+/** The five specialist areas, in canonical display order. */
+const AREA_ORDER: readonly PerfArea[] = ['bundle', 'runtime', 'network', 'ssr-hydration', 'assets'];
+
+/** Findings-weighted grade for one specialist area. */
+export interface AreaGrade {
+  readonly area: PerfArea;
+  readonly score: number;
+  readonly grade: PerfGrade;
+  readonly findingCount: number;
+}
+
+/**
+ * One A–F grade per area, from that area's findings (same severity-penalty
+ * model as {@link provisionalScore}). An area with no findings scores 100 / A.
+ * Always returns all five areas so the report shows full coverage.
+ */
+export function areaGrades(findings: readonly PerfFinding[]): AreaGrade[] {
+  const penalty: Record<PerfArea, number> = {
+    bundle: 0,
+    runtime: 0,
+    network: 0,
+    'ssr-hydration': 0,
+    assets: 0,
+  };
+  const count: Record<PerfArea, number> = {
+    bundle: 0,
+    runtime: 0,
+    network: 0,
+    'ssr-hydration': 0,
+    assets: 0,
+  };
+  for (const f of findings) {
+    penalty[f.area] += PENALTY_WEIGHT[f.severity];
+    count[f.area] += 1;
+  }
+  return AREA_ORDER.map((area) => {
+    const score = clamp(100 - penalty[area], 0, 100);
+    return { area, score, grade: gradeFromScore(score), findingCount: count[area] };
+  });
 }

@@ -24,7 +24,11 @@ export type {
 export type { CwvThreshold } from './cwv-catalog.js';
 export { CWV_THRESHOLDS, RATING_RANK, rateCwv, worseRating } from './cwv-catalog.js';
 
+export type { CwvAssessment, CwvMetricBreakdown, CwvVerdict } from './cwv-assessment.js';
+export { CORE_VITALS, assessCwv } from './cwv-assessment.js';
+
 export type {
+  AreaGrade,
   MeasuredScoreBreakdown,
   MeasuredScoreInput,
   PerfGrade,
@@ -34,6 +38,7 @@ export {
   CWV_PENALTY,
   PENALTY_WEIGHT,
   SCORE_CALIBRATION,
+  areaGrades,
   composeMeasuredScore,
   gradeFromScore,
   provisionalScore,

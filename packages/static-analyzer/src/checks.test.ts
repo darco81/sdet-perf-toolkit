@@ -65,6 +65,13 @@ describe('checkDeepWatcher', () => {
   it('ignores deep: false', () => {
     expect(checkDeepWatcher(vue('watch(s, cb, { deep: false })'))).toEqual([]);
   });
+  it('does NOT flag deep: true in plain reactive data (no enclosing watch)', () => {
+    expect(checkDeepWatcher(vue('const filters = ref({ nested: { deep: true } });'))).toEqual([]);
+  });
+  it('flags a multiline watch with deep: true', () => {
+    const src = 'watch(\n  filters,\n  () => {},\n  { deep: true },\n);';
+    expect(checkDeepWatcher(vue(src))).toHaveLength(1);
+  });
 });
 
 describe('checkRuntimeCompiler', () => {

@@ -12,9 +12,6 @@
       "default": "./dist/index.js"
     }
   },
-  "bin": {
-    "perf-toolkit": "./dist/bin/perf-toolkit.js"
-  },
   "files": [
     "dist"
   ],

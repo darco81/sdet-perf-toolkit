@@ -1,0 +1,38 @@
+{
+  "name": "@sdet-perf-toolkit/cli",
+  "version": "0.1.0",
+  "description": "perf-toolkit CLI — deterministic floor + report rendering (--url, --static, --dynamic, --json, --format)",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "perf-toolkit": "./dist/bin/perf-toolkit.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@sdet-perf-toolkit/bundle-analyzer": "workspace:*",
+    "@sdet-perf-toolkit/core": "workspace:*",
+    "@sdet-perf-toolkit/lab-collector": "workspace:*",
+    "@sdet-perf-toolkit/reporter": "workspace:*",
+    "@sdet-perf-toolkit/static-analyzer": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@vitest/coverage-v8": "^2.1.4",
+    "vitest": "^2.1.4"
+  }
+}

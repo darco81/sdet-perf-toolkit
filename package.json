@@ -1,6 +1,6 @@
 {
   "name": "sdet-perf-toolkit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Frontend performance audit toolkit for Nuxt 3 / Vue 3 — deterministic measurement first, AI specialists second",
   "license": "AGPL-3.0-or-later",

@@ -1,0 +1,12 @@
+{
+  "name": "@sdet-perf-toolkit/example-slow-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Synthetic, deliberately mis-built Nuxt 3 page with seeded perf anti-patterns — fixture for the toolkit. Invented data, not from any real project.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1"
+  }
+}

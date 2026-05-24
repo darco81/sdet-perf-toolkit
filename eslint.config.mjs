@@ -10,6 +10,8 @@ export default tseslint.config(
       '**/coverage/**',
       '.remember/**',
       'docs/_working/**',
+      // Fixtures deliberately contain perf anti-patterns — not for linting.
+      'examples/**',
     ],
   },
   js.configs.recommended,

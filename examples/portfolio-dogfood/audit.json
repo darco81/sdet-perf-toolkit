@@ -1,0 +1,63 @@
+{
+  "target": "https://portfolio.sdet.it",
+  "measured": true,
+  "cwv": {
+    "verdict": "pass",
+    "metrics": [
+      {
+        "metric": "LCP",
+        "value": 920.596,
+        "rating": "good",
+        "core": true
+      },
+      {
+        "metric": "CLS",
+        "value": 0,
+        "rating": "good",
+        "core": true
+      },
+      {
+        "metric": "TTFB",
+        "value": 34.99400000000001,
+        "rating": "good",
+        "core": false
+      }
+    ]
+  },
+  "lighthouseScore": 73,
+  "areaGrades": [
+    {
+      "area": "bundle",
+      "grade": "A",
+      "score": 100,
+      "findingCount": 0
+    },
+    {
+      "area": "runtime",
+      "grade": "A",
+      "score": 100,
+      "findingCount": 0
+    },
+    {
+      "area": "network",
+      "grade": "A",
+      "score": 100,
+      "findingCount": 0
+    },
+    {
+      "area": "ssr-hydration",
+      "grade": "A",
+      "score": 100,
+      "findingCount": 0
+    },
+    {
+      "area": "assets",
+      "grade": "A",
+      "score": 100,
+      "findingCount": 0
+    }
+  ],
+  "findings": [],
+  "warnings": [],
+  "blocking": false
+}

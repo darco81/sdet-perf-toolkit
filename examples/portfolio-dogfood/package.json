@@ -1,0 +1,7 @@
+{
+  "name": "@sdet-perf-toolkit/example-portfolio-dogfood",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real measured audit of our own public site (portfolio.sdet.it). Numbers are ours and publishable.",
+  "license": "AGPL-3.0-or-later"
+}
